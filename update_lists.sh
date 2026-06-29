@@ -21,11 +21,14 @@ echo "Fetching gambling blocklist…"
 curl -sSfL --max-time 60 "$GAMBLING_URL" -o "$TMP/gambling.txt"
 
 python3 - "$TMP" "$RULES_DIR" <<'PYEOF'
-import re, sys
+import re, sys, json
 
 tmp, rules_dir = sys.argv[1], sys.argv[2]
 out = set()
+counts = {}
 
+# ---- AdGuard ----
+adguard = set()
 with open(f"{tmp}/adguard.txt", encoding="utf-8", errors="ignore") as f:
     for line in f:
         line = line.strip()
@@ -37,8 +40,15 @@ with open(f"{tmp}/adguard.txt", encoding="utf-8", errors="ignore") as f:
         if m:
             d = m.group(1).lower().strip(".")
             if d:
-                out.add(d)
+                adguard.add(d)
+out |= adguard
+counts["AdGuard DNS Filter"] = {
+    "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+    "count": len(adguard)
+}
 
+# ---- hostsVN ----
+hostsvn = set()
 with open(f"{tmp}/hostsvn.txt", encoding="utf-8", errors="ignore") as f:
     for line in f:
         line = line.strip()
@@ -48,22 +58,39 @@ with open(f"{tmp}/hostsvn.txt", encoding="utf-8", errors="ignore") as f:
         if len(parts) >= 2 and parts[0] in ("0.0.0.0", "127.0.0.1"):
             d = parts[1].lower().strip(".")
             if d and d != "localhost":
-                out.add(d)
+                hostsvn.add(d)
+out |= hostsvn
+counts["hostsVN"] = {
+    "url": "https://raw.githubusercontent.com/bigdargon/hostsVN/master/hosts",
+    "count": len(hostsvn)
+}
 
+# ---- Gambling ----
+gambling = set()
 with open(f"{tmp}/gambling.txt", encoding="utf-8", errors="ignore") as f:
     for line in f:
         d = line.strip().lower()
         if d and not d.startswith("#"):
-            out.add(d)
+            gambling.add(d)
+out |= gambling
+counts["Gambling Blocklist"] = {
+    "url": "https://raw.githubusercontent.com/cflover/dns-blocklists/refs/heads/main/gambling.txt",
+    "count": len(gambling)
+}
 
+# ---- Write blocklist ----
 with open(f"{rules_dir}/blocklist.txt", "w") as f:
     f.write("# FastDNS combined blocklist\n")
-    f.write("# Sources: AdGuard DNS Filter + hostsVN + custom\n")
+    f.write("# Sources: AdGuard DNS Filter + hostsVN + Gambling\n")
     f.write(f"# Entries: {len(out)}\n")
     for d in sorted(out):
         f.write(d + "\n")
 
+# ---- Write meta.json ----
+with open(f"{rules_dir}/meta.json", "w") as f:
+    json.dump({"total": len(out), "sources": counts}, f)
+
 print(f"Done — {len(out)} unique domains written")
 PYEOF
 
-echo "Saved → $RULES_DIR/blocklist.txt"
+echo "Saved → $RULES_DIR/blocklist.txt + meta.json"
