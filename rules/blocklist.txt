@@ -1,6 +1,6 @@
 # FastDNS combined blocklist
 # Sources: AdGuard DNS Filter + hostsVN + Gambling
-# Entries: 172062
+# Entries: 172094
 0.avmarket.rs
 0.myikas.com
 0.net.easyjet.com
@@ -2555,6 +2555,7 @@
 71df446534.com
 71efe2183b8663ad5bf9d7a9320aeb48.leboncoin.fr
 71lf6z67h6.com
+720dash.com
 720instances.com
 720synthesize.net
 722pod.net
@@ -11294,6 +11295,7 @@ agletssneb.com
 agleymyxemiacaging.qpon
 aglobally.com
 aglossahuisher.cfd
+aglowjested.cfd
 aglurj.com
 aglxcuamsavf.in
 agma-analytics.de
@@ -11302,6 +11304,7 @@ agmtrk.com
 agmvwgwhgpnyu.online
 agnelbehung.com
 agnes.travelpro.ca
+agnizecabbage.cyou
 agnomentopslwomby.cyou
 agnruzedegphs.site
 agodn.crocs.fr
@@ -29481,7 +29484,6 @@ col.site24x7rum.eu
 col.surfside.io
 col.yaencontre.com
 colanbalkily.com
-colascores.com
 colbwxlsfenwn.website
 cold-foot.pro
 cold-telephone.pro
@@ -32592,6 +32594,7 @@ cunda.ai
 cunderdr.net
 cundumshands.qpon
 cunealwolvish.com
+cuneiblabbed.cyou
 cuneusmicrify.cyou
 cunle.calliesbiscuits.com
 cunningrespectable.com
@@ -40435,6 +40438,7 @@ dgj2.palladiumhotelgroup.com
 dgkkeiedhqgmp.top
 dgkpzy.2ch2.net
 dglge.sophiawebster.com
+dgmaubdjrranx.site
 dgmaxinteractive.com
 dgmmntcknzljy.space
 dgmnnanjowm.com
@@ -41401,6 +41405,7 @@ diy.plantqrecipes.online
 diypxh.tillys.com
 diz4z73aymwyp.cloudfront.net
 dizdarburlerspiques.cyou
+dizennaphthaurian.qpon
 dizensgutsy.cyou
 dizfwytagpa.in
 dizhenmeehipj.space
@@ -51171,6 +51176,7 @@ fnoxmhkwrkhxv.space
 fnpftjzykrbbg.store
 fnqhgazwgznjq.site
 fnrilqmawcvmu.site
+fnsfczcmghkyb.site
 fnttu.addictivewellness.com
 fnual.brooksbrothers.com
 fnvbvmrbvfbtjg.com
@@ -52784,6 +52790,7 @@ fygild.rueonline.com
 fygwkbal.naturesmenu.co.uk
 fyhnozamfqvvd.site
 fyhsat.fmiligrama.com.br
+fyhwvfojswwzi.site
 fyihqgawvpqii.site
 fyiqplqdkhdgl.site
 fyiygeowufqxk.site
@@ -62477,6 +62484,7 @@ hkfwgdlnmjwwb.online
 hkgauyxrmsrdv.space
 hkgrrrscwssqq.website
 hkguziejl.com
+hkgvjwodselbk.site
 hkgwwf.sunparks.com
 hkhfm.rafflehouse.com
 hkhybjktdvdwt.space
@@ -63749,6 +63757,7 @@ hvdt8.chimeratool.com
 hvdzdrovccwom.site
 hvefnbufkpxou.website
 hveorgkeosg.com
+hvevwsqsvpoml.website
 hvfbadvwihklc.com
 hvfdjhsjl.com
 hvfilosbqpzdf.online
@@ -66365,6 +66374,7 @@ inferbrevityoption.com
 infercrawfordpreponderant.com
 inferior-stick.com
 inferiorlife.pro
+infighthaugh.cyou
 infinario.com
 infinigraph.com
 infinite-ads.com
@@ -71448,6 +71458,7 @@ kaleidoscopictouch.com
 kalesrussiaschuln.cyou
 kalganscope.com
 kalitereklam.com
+kalmukhydra.cfd
 kalooga.com
 kalpisvirason.qpon
 kalstats.kaltura.com
@@ -72744,6 +72755,7 @@ kohempbaburevoted.cyou
 koheo.hausofinteriors.com
 kohgc.kaizenfoodcompany.com
 kohjlmvc.com
+kohleoludo.cfd
 kohlermetrics.kohler.com
 kohlermetricssecure.kohler.com
 kohns.sokolovelaw.com
@@ -82875,6 +82887,7 @@ magicplayer-s.acestream.net
 magicplayer-s.torrentstream.org
 magicslimnhatban.com
 magictag.digislots.in
+magilpbeheld.cfd
 maginp.com
 magiq.com
 magistrateknock.com
@@ -90168,6 +90181,7 @@ mpay69.biz
 mpay69.com
 mpb1.iteye.com
 mpc.nicequest.com
+mpcduaxujgpkxt.com
 mpcsbtbipqzfa.space
 mpdkfhyvpvttt.site
 mpe.ad4game.com
@@ -90857,6 +90871,7 @@ mum.alibabachengdun.com
 mumazfqir.in
 mummieddruid.cyou
 mummifiedpatienceunknowing.com
+mummifycyclops.cfd
 mummifypaps.shop
 mumpercodo.com
 mumsysatsumarazzly.cfd
@@ -92226,6 +92241,7 @@ nc.gdt.qq.com
 nc.pubpowerplatform.io
 nc0.co
 ncagwiubkrzij.space
+ncajeyujvbhza.site
 ncaudienceexchange.com
 ncb-bank.pw
 ncb6t8bn4.com
@@ -94877,6 +94893,7 @@ nxcount.com
 nxdyuvxlpi.com
 nxegfyuhyfbir.com
 nxet1.360doc.cn
+nxethnjxkujoa.site
 nxeuwlbxbpj.com
 nxggwx.ideasoft.com.tr
 nxhkagcslidhv.website
@@ -97389,6 +97406,7 @@ origunix.com
 orijhtabquerd.com
 orilloniserine.cfd
 orinryesope.org
+orion.bendingspoons.com
 oriondigital.ru
 orionember.com
 oriori.com
@@ -97454,6 +97472,7 @@ orvietnmqxcgm.online
 orvpurzpur.in
 orxitdetwa.com
 orylhull.com
+orymaza.qpon
 orywrjsf.com
 orzukuzorpxvp.online
 os-mon.zijieapi.com
@@ -101090,6 +101109,7 @@ pir.zspb.ru
 piranha.jsmobiledev.com
 piranha.mediumsuite.co.uk
 piranha.minnmyatsoe.com
+pirateddolling.cfd
 piratepc.net
 piratequiets.cfd
 piratespc.net
@@ -102323,6 +102343,7 @@ polsterquintet.com
 polwsvwygkymm.com
 polyad.net
 polydarth.com
+polygonautism.cfd
 polyh-nce.com
 polymnymoriscocrible.qpon
 polymorphicads.jp
@@ -102772,6 +102793,7 @@ ppnat.ivamfg.com
 ppncppfhlakb.com
 ppnlnpildcole.online
 ppoi.org
+ppovbdxry.com
 ppp7.destinia.kr
 pppbr.com
 pppteennal.com
@@ -104956,6 +104978,7 @@ pwjiov.certideal.es
 pwk.tweedekamer.nl
 pwk73hidf2.com
 pwkrakanmet.met.gov.my
+pwl58xbkr7ninig9cnm.rest
 pwlzrgbk.com
 pwm.exelator.com
 pwmctl.com
@@ -107042,6 +107065,7 @@ r255.wmtw.com
 r2b2.cz
 r2b2.io
 r2d2.aotter.net
+r2izxventc18b3.cfd
 r2pnq.montecarlovirtualtour.com
 r2r.utas.edu.au
 r3.visualwebsiteoptimizer.com
@@ -110429,6 +110453,7 @@ rpzlvdgceixjx.online
 rqapahxncfrik.website
 rqbdyk.evo.com
 rqbvgm.aleupominek.pl
+rqcmxjpdvzmoi.space
 rqerokcafoadv.space
 rqgiwrjyicatp.site
 rqgmu.lakepajamas.com
@@ -113654,6 +113679,7 @@ sanmet.originenergy.com.au
 sanmomo.me
 sannsyn.com
 sannupleonite.com
+sannupsweetie.cyou
 sanokpfwhwgpd.online
 sanoslkut.in
 sanpzoyjzrjmu.website
@@ -122380,6 +122406,7 @@ skdkjhpqkqave.space
 skdtveilhzynd.store
 skedgefrostsauger.cfd
 skeechsarinda.com
+skeedaligns.shop
 skeegragazze.cyou
 skeercoth.shop
 skeetads.com
@@ -154318,6 +154345,7 @@ tuskysackageflashly.cfd
 tusno.com
 tussledconies.cyou
 tusslertorpify.qpon
+tussorekamba.cfd
 tuswcstexlevlwa.com
 tuszunaf.in
 tutaniaintimae.cfd
@@ -155175,6 +155203,7 @@ udsf.cn
 udsgty.alkosto.com
 udtnjdhtdb.com
 udttmnper.com
+udurcyzcjpotp.site
 uduwdbhmot.com
 udvgpkmn.vertextech-eg.com
 udwaporb.screenplayer.ai
@@ -159085,6 +159114,7 @@ vge-mktg.vodafone.com
 vgefehgpxogcw.online
 vgexzbbuusqxf.space
 vgfasfrttxhrc.site
+vggfftcbic.com
 vggvzeedluadp.com
 vghd.com
 vgiao.hangtietkiem.com
@@ -160047,6 +160077,7 @@ vivaylien.com
 vivayvnd.com
 vivdwowvgfyllqt.com
 vivi.stape.dev
+vivianramealspl.cfd
 vivid-baseball.com
 vivid-demand.pro
 vivid-proposal.pro
@@ -170742,6 +170773,7 @@ zealousoutfit.com
 zealousversion.pro
 zealshaving.com
 zeatinfleabag.com
+zeatinsbirths.cfd
 zeatinspremoldhuffier.qpon
 zebecssughed.cfd
 zebestof.com
