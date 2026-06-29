@@ -712,6 +712,16 @@ async function handleRequest(request, context) {
     }, null, 2), { headers: { 'Content-Type': 'application/json' } });
   }
 
+  if (path === '/status') {
+    return new Response(JSON.stringify({ fastdns: true }), {
+      headers: {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+
   if (path === '/apple') {
     const host   = new URL(request.url).hostname;
     const dohUrl = `https://${host}/dns-query`;
