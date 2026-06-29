@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastDNS – DNS-over-HTTPS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg:      #0a0a0f;
+    --surface: #111118;
+    --border:  #1e1e2e;
+    --green:   #00ff88;
+    --dim:     #3a3a4a;
+    --muted:   #6b6b80;
+    --text:    #e0e0f0;
+    --sub:     #9090a8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0,255,136,0.012) 2px, rgba(0,255,136,0.012) 4px
+    );
+    pointer-events: none;
+  }
+
+  .wrap { width: 100%; max-width: 560px; position: relative; z-index: 1; }
+
+  header { margin-bottom: 48px; }
+
+  .logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+  h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(36px, 8vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  h1 span { color: var(--green); }
+
+  .tagline {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--sub);
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .doh-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 4px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .doh-url {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(12px, 2.6vw, 14px);
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--dim);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 7px 13px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: var(--green); color: var(--green); }
+  .copy-btn.ok    { border-color: var(--green); color: var(--green); }
+
+  .ios-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  .ios-btn:hover { border-color: var(--green); }
+  .ios-icon { font-size: 22px; flex-shrink: 0; }
+  .ios-name { font-size: 13px; font-weight: 500; }
+  .ios-sub  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .blocklist-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--sub);
+    word-break: break-all;
+  }
+  .bl-item:last-child { border-bottom: none; }
+
+  .bl-bullet {
+    width: 5px; height: 5px;
+    background: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+    opacity: 0.7;
+  }
+
+  .bl-name {
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .bl-url {
+    font-size: 10px;
+    color: var(--muted);
+    word-break: break-all;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  footer {
+    margin-top: 52px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--green); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">DNS-over-HTTPS · Cloudflare Pages</div>
+    <h1>Fast<span>DNS</span></h1>
+    <p class="tagline">Ad-blocking · Privacy · Free forever</p>
+  </header>
+
+  <div class="section-label">DoH Endpoint</div>
+  <div class="doh-box">
+    <div class="doh-url" id="doh-url"></div>
+    <button class="copy-btn" id="copy-btn" onclick="copyUrl()">copy</button>
+  </div>
+
+  <hr class="divider">
+
+  <a class="ios-btn" href="#" onclick="downloadProfile(event)">
+    <span class="ios-icon">📱</span>
+    <div>
+      <div class="ios-name">iOS / macOS — Download profile</div>
+      <div class="ios-sub">DNS-over-HTTPS · .mobileconfig</div>
+    </div>
+  </a>
+
+  <hr class="divider">
+
+  <div class="section-label">Blocklist đang hoạt động</div>
+  <div class="blocklist-wrap">
+    <div class="bl-item">
+      <span class="bl-bullet"></span>
+      <div>
+        <div class="bl-name">AdGuard DNS Filter</div>
+        <div class="bl-url">adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt</div>
+      </div>
+    </div>
+    <div class="bl-item">
+      <span class="bl-bullet"></span>
+      <div>
+        <div class="bl-name">hostsVN</div>
+        <div class="bl-url">raw.githubusercontent.com/bigdargon/hostsVN/master/hosts</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/cflover/fastdns" target="_blank">GitHub</a>
+    <span>MIT · Free</span>
+  </footer>
+
+</div>
+<script>
+const DOH_URL = window.location.origin + '/dns-query';
+document.getElementById('doh-url').textContent = DOH_URL;
+
+function copyUrl() {
+  navigator.clipboard.writeText(DOH_URL).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'copied!';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('ok'); }, 2000);
+  });
+}
+
+function uuid() {
+  return ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+    (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+}
+
+function downloadProfile(e) {
+  e.preventDefault();
+  const host = window.location.host;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+\t<key>PayloadContent</key>
+\t<array>
+\t\t<dict>
+\t\t\t<key>DNSSettings</key>
+\t\t\t<dict>
+\t\t\t\t<key>DNSProtocol</key>
+\t\t\t\t<string>HTTPS</string>
+\t\t\t\t<key>ServerURL</key>
+\t\t\t\t<string>${DOH_URL}</string>
+\t\t\t</dict>
+\t\t\t<key>PayloadDescription</key>
+\t\t\t<string>FastDNS DNS-over-HTTPS</string>
+\t\t\t<key>PayloadDisplayName</key>
+\t\t\t<string>FastDNS</string>
+\t\t\t<key>PayloadIdentifier</key>
+\t\t\t<string>com.fastdns.dns.${uuid()}</string>
+\t\t\t<key>PayloadOrganization</key>
+\t\t\t<string>FastDNS</string>
+\t\t\t<key>PayloadType</key>
+\t\t\t<string>com.apple.dnsSettings.managed</string>
+\t\t\t<key>PayloadUUID</key>
+\t\t\t<string>${uuid()}</string>
+\t\t\t<key>PayloadVersion</key>
+\t\t\t<integer>1</integer>
+\t\t\t<key>ProhibitDisablement</key>
+\t\t\t<false/>
+\t\t</dict>
+\t</array>
+\t<key>PayloadDescription</key>
+\t<string>Cài đặt DNS-over-HTTPS cho thiết bị Apple</string>
+\t<key>PayloadDisplayName</key>
+\t<string>FastDNS (${host})</string>
+\t<key>PayloadIdentifier</key>
+\t<string>com.fastdns.profile.${uuid()}</string>
+\t<key>PayloadOrganization</key>
+\t<string>FastDNS</string>
+\t<key>PayloadRemovalDisallowed</key>
+\t<false/>
+\t<key>PayloadType</key>
+\t<string>Configuration</string>
+\t<key>PayloadUUID</key>
+\t<string>${uuid()}</string>
+\t<key>PayloadVersion</key>
+\t<integer>1</integer>
+</dict>
+</plist>`;
+
+  const blob = new Blob([xml], { type: 'application/x-apple-aspen-config' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'fastdns.mobileconfig';
+  a.click();
+}
+</script>
+</body>
+</html>

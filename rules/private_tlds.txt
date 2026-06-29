@@ -1,0 +1,10 @@
+# FastDNS — private / internal TLDs to block
+# These domains resolve locally and should never go upstream
+local
+localhost
+internal
+intranet
+corp
+home.arpa
+lan
+localdomain

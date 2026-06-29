@@ -1,0 +1,4 @@
+# FastDNS redirect rules
+# Format: source.domain  target.domain  (space-separated)
+# Example:
+# tracker.example.com  safe.example.com

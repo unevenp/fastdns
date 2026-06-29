@@ -1,0 +1,4 @@
+# FastDNS allowlist
+# Add domains here to whitelist them (one per line)
+# Example:
+# ads.example.com
