@@ -1,6 +1,6 @@
 # FastDNS combined blocklist
 # Sources: AdGuard DNS Filter + hostsVN + Gambling
-# Entries: 172061
+# Entries: 172062
 0.avmarket.rs
 0.myikas.com
 0.net.easyjet.com
@@ -29481,6 +29481,7 @@ col.site24x7rum.eu
 col.surfside.io
 col.yaencontre.com
 colanbalkily.com
+colascores.com
 colbwxlsfenwn.website
 cold-foot.pro
 cold-telephone.pro
