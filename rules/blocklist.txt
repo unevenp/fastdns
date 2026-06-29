@@ -1,6 +1,6 @@
 # FastDNS combined blocklist
 # Sources: AdGuard DNS Filter + hostsVN + Gambling
-# Entries: 172095
+# Entries: 172094
 0.avmarket.rs
 0.myikas.com
 0.net.easyjet.com
@@ -3075,7 +3075,6 @@
 8ww4mtxh9lioib.cfd
 8wz758q9w8grex6t84k.cfd
 8x14khzwmi.com
-8x276.com
 8x3wolchw.com
 8x5vviy4r2.com
 8yd2rtikkz.com

@@ -220,37 +220,6 @@
   }
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--green); }
-
-  .status-box {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 16px 20px;
-    margin-bottom: 28px;
-  }
-  .status-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: var(--dim);
-    transition: background 0.3s;
-  }
-  .status-dot.ok  { background: var(--green); box-shadow: 0 0 8px var(--green); }
-  .status-dot.err { background: #ff4466; box-shadow: 0 0 8px #ff4466; }
-  .status-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-  }
-  .status-sub {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
 </style>
 </head>
 <body>
@@ -261,16 +230,6 @@
     <h1>Fast<span>DNS</span></h1>
     <p class="tagline">Ad-blocking · Privacy · Free forever</p>
   </header>
-
-  <div class="status-box" id="status-box">
-    <span class="status-dot" id="status-dot"></span>
-    <div>
-      <div class="status-title" id="status-title">Đang kiểm tra…</div>
-      <div class="status-sub" id="status-sub"></div>
-    </div>
-  </div>
-
-  <hr class="divider">
 
   <div class="section-label">DoH Endpoint</div>
   <div class="doh-box">
@@ -352,31 +311,6 @@ async function loadMeta() {
     }
   } catch {}
 }
-
-async function checkStatus() {
-  const dot   = document.getElementById('status-dot');
-  const title = document.getElementById('status-title');
-  const sub   = document.getElementById('status-sub');
-  try {
-    const res  = await fetch('/status', { cache: 'no-store' });
-    const data = await res.json();
-    if (data.fastdns) {
-      dot.className   = 'status-dot ok';
-      title.textContent = 'Thiết bị đang dùng FastDNS';
-      sub.textContent   = window.location.host;
-    } else {
-      throw new Error();
-    }
-  } catch {
-    dot.className   = 'status-dot err';
-    title.textContent = 'Thiết bị chưa dùng FastDNS';
-    sub.textContent   = 'Cài profile iOS / macOS hoặc cấu hình DoH thủ công';
-  }
-}
-
-checkStatus();
-
-
 
 function uuid() {
   return ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
